@@ -1,1 +1,197 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philips Smart Hub</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 35px 55px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.clock { color: #b8c5d8; font-size: 20px; }
+
+.welcome { margin-top: 55px; }
+
+h1 { font-size: 42px; margin-bottom: 10px; }
+
+.subtitle { color: #aab9ce; font-size: 19px; }
+
+.feature {
+  margin-top: 30px;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(110deg,#234a76,#382b68);
+}
+
+.feature h2 { font-size: 30px; margin: 0 0 10px; }
+
+.feature p { color: #d4deed; font-size: 17px; }
+
+h3 { font-size: 23px; margin-top: 32px; }
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.app {
+  background: #253650;
+  border: 3px solid transparent;
+  border-radius: 15px;
+  min-height: 125px;
+  padding: 15px;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  transition: transform .15s, background .15s;
+}
+
+.app .emoji { font-size: 36px; }
+
+.app:focus {
+  outline: none;
+  border-color: #55b7ff;
+  background: #385579;
+  transform: scale(1.06);
+}
+
+footer {
+  margin-top: 35px;
+  color: #8798af;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  body { padding: 20px; }
+  .apps { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">PHILIPS SMART HUB</div>
+  <div class="clock" id="clock">--:--</div>
+</header>
+
+<section class="welcome">
+  <h1>Olá, bem-vindo!</h1>
+  <div class="subtitle">Seu entretenimento começa aqui.</div>
+</section>
+
+<section class="feature">
+  <h2>Sua TV. Seu mundo.</h2>
+  <p>Escolha um aplicativo e aproveite seus conteúdos favoritos.</p>
+</section>
+
+<h3>Aplicativos</h3>
+
+<main class="apps">
+  <a class="app" href="https://www.youtube.com/tv">
+    <span class="emoji">▶️</span>YouTube
+  </a>
+
+  <a class="app" href="https://www.netflix.com/">
+    <span class="emoji">🎬</span>Netflix
+  </a>
+
+  <a class="app" href="https://www.primevideo.com/">
+    <span class="emoji">📺</span>Prime Video
+  </a>
+
+  <a class="app" href="https://www.disneyplus.com/">
+    <span class="emoji">✨</span>Disney+
+  </a>
+
+  <a class="app" href="https://pluto.tv/">
+    <span class="emoji">📡</span>Pluto TV
+  </a>
+
+  <a class="app" href="https://www.twitch.tv/">
+    <span class="emoji">🎮</span>Twitch
+  </a>
+
+  <a class="app" href="https://www.spotify.com/">
+    <span class="emoji">🎵</span>Spotify
+  </a>
+
+  <a class="app" href="https://www.google.com/">
+    <span class="emoji">🌐</span>Internet
+  </a>
+</main>
+
+<footer>
+  PHILIPS SMART HUB • VERSÃO 1.0
+  <br><br>
+  Use as setas do controle para navegar e OK para selecionar.
+</footer>
+
+<script>
+function atualizarRelogio() {
+  const agora = new Date();
+  document.getElementById("clock").textContent =
+    agora.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+}
+
+atualizarRelogio();
+setInterval(atualizarRelogio, 1000);
+
+const aplicativos = [...document.querySelectorAll(".app")];
+
+function focar(indice) {
+  indice = Math.max(0, Math.min(indice, aplicativos.length - 1));
+  aplicativos[indice].focus();
+}
+
+document.addEventListener("keydown", function(event) {
+  const atual = aplicativos.indexOf(document.activeElement);
+  if (atual < 0) return;
+
+  let proximo = atual;
+
+  if (event.key === "ArrowRight") proximo = atual + 1;
+  if (event.key === "ArrowLeft") proximo = atual - 1;
+  if (event.key === "ArrowDown") proximo = atual + 4;
+  if (event.key === "ArrowUp") proximo = atual - 4;
+
+  if (proximo !== atual) {
+    event.preventDefault();
+    focar(proximo);
+  }
+});
+
+focar(0);
+</script>
+</body>
+</html>
+
