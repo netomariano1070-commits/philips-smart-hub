@@ -92,6 +92,40 @@ footer {
   body { padding: 20px; }
   .apps { grid-template-columns: repeat(2, 1fr); }
 }
+  
+/* Ajustes exclusivos para televisão */
+html, body, * {
+  cursor: none !important;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  padding: 40px 55px;
+  overflow-x: hidden;
+  background: #101827;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app {
+  min-height: 150px;
+  border: 3px solid transparent;
+  transition: none;
+}
+
+.app:focus {
+  outline: none;
+  border: 3px solid #42a5ff;
+  background: #354d70;
+  transform: scale(1.04);
+  box-shadow: 0 0 20px #267bca55;
+}
+
 </style>
 </head>
 
@@ -154,43 +188,59 @@ footer {
 </footer>
 
 <script>
-function atualizarRelogio() {
-  const agora = new Date();
-  document.getElementById("clock").textContent =
-    agora.toLocaleTimeString("pt-BR", {
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-}
-
-atualizarRelogio();
-setInterval(atualizarRelogio, 1000);
 
 const aplicativos = [...document.querySelectorAll(".app")];
 
+let selecionado = 0;
+
 function focar(indice) {
-  indice = Math.max(0, Math.min(indice, aplicativos.length - 1));
-  aplicativos[indice].focus();
+  selecionado = Math.max(
+    0,
+    Math.min(indice, aplicativos.length - 1)
+  );
+
+  aplicativos[selecionado].focus({
+    preventScroll: true
+  });
 }
 
 document.addEventListener("keydown", function(event) {
-  const atual = aplicativos.indexOf(document.activeElement);
-  if (atual < 0) return;
+  let proximo = selecionado;
 
-  let proximo = atual;
+  switch (event.key) {
+    case "ArrowRight":
+      proximo++;
+      break;
 
-  if (event.key === "ArrowRight") proximo = atual + 1;
-  if (event.key === "ArrowLeft") proximo = atual - 1;
-  if (event.key === "ArrowDown") proximo = atual + 4;
-  if (event.key === "ArrowUp") proximo = atual - 4;
+    case "ArrowLeft":
+      proximo--;
+      break;
 
-  if (proximo !== atual) {
-    event.preventDefault();
-    focar(proximo);
+    case "ArrowDown":
+      proximo += 4;
+      break;
+
+    case "ArrowUp":
+      proximo -= 4;
+      break;
+
+    case "Enter":
+      if (document.activeElement === aplicativos[selecionado]) {
+        event.preventDefault();
+        aplicativos[selecionado].click();
+      }
+      return;
+
+    default:
+      return;
   }
+
+  event.preventDefault();
+  focar(proximo);
 });
 
 focar(0);
+
 </script>
 </body>
 </html>
